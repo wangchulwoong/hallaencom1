@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한라엔컴 - HALLA ENCOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-gray: #1a1f3a;
+            --accent-blue: #0066cc;
+            --accent-gold: #d4af37;
+            --concrete-light: #e8e8e8;
+            --concrete-medium: #a8a8a8;
+            --white: #ffffff;
+            --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, sans-serif;
+            background: var(--primary-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, transparent 50%),
+                linear-gradient(225deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                var(--primary-dark);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            color: var(--concrete-light);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--concrete-medium);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .cta-button {
+            padding: 1.2rem 3rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .cta-primary {
+            background: var(--accent-blue);
+            color: var(--white);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .cta-primary:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.3);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-secondary:hover {
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            position: relative;
+            padding: 8rem 5%;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--concrete-medium);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary-gray) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .about-card {
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 60px rgba(0, 102, 204, 0.2);
+        }
+
+        .card-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .about-card p {
+            color: var(--concrete-medium);
+            line-height: 1.8;
+        }
+
+        /* Business Section */
+        .business {
+            background: var(--primary-dark);
+        }
+
+        .business-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .business-card {
+            position: relative;
+            height: 550px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .business-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.85), rgba(10, 14, 39, 0.95));
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .business-card:hover::before {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.9), rgba(10, 14, 39, 0.97));
+        }
+
+        .business-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .business-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-smooth);
+        }
+
+        .business-card:hover .business-bg {
+            transform: scale(1.1);
+        }
+
+        .business-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .business-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .business-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .business-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--concrete-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .business-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            transition: var(--transition-smooth);
+            border-bottom: 2px solid transparent;
+        }
+
+        .business-link:hover {
+            gap: 1rem;
+            border-bottom-color: var(--accent-gold);
+        }
+
+        /* Statistics Section */
+        .stats {
+            background: var(--primary-gray);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--concrete-light);
+            font-weight: 500;
+        }
+
+        /* Subsidiaries Section */
+        .subsidiaries {
+            background: var(--primary-dark);
+        }
+
+        .subsidiaries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .subsidiary-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .subsidiary-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .subsidiary-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .subsidiary-name-en {
+            font-size: 0.9rem;
+            color: var(--concrete-medium);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .subsidiary-desc {
+            color: var(--concrete-light);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #050814;
+            padding: 5rem 5% 2rem;
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-description {
+            color: var(--concrete-medium);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--concrete-medium);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--concrete-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .business-container {
+                grid-template-columns: 1fr;
+            }
+
+            .subsidiaries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">HALLA ENCOM</div>
+        <ul class="nav-links">
+            <li><a href="about.html">회사소개</a></li>
+            <li><a href="business-remicon.html">사업부문</a></li>
+            <li><a href="network.html">네트워크</a></li>
+            <li><a href="contact.html">문의하기</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="grid-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-label">SINCE 1976</div>
+            <h1 class="hero-title">
+                건설의 미래를<br>
+                함께 만들어갑니다
+            </h1>
+            <p class="hero-subtitle">BUILDING THE FUTURE TOGETHER</p>
+            <p class="hero-description">
+                1976년 설립 이래, 한라엔컴은 대한민국 건설산업의 든든한 파트너로서
+                최고 품질의 레미콘과 골재를 공급하며 국가 인프라 발전에 기여해왔습니다.
+            </p>
+            <div class="cta-buttons">
+                <a href="about.html" class="cta-button cta-primary">회사소개</a>
+                <a href="contact.html" class="cta-button cta-secondary">문의하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <div class="section-label">ABOUT US</div>
+            <h2 class="section-title">한라엔컴을 소개합니다</h2>
+            <p class="section-description">
+                50년 가까운 경험과 기술력으로 건설자재 산업을 선도하며,
+                지속 가능한 성장과 혁신을 추구합니다.
+            </p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="card-number">01</div>
+                <h3>최첨단 생산시설</h3>
+                <p>전국 주요 거점에 위치한 최신 설비의 생산공장에서 고품질 제품을 안정적으로 공급합니다.</p>
+            </div>
+            <div class="about-card">
+                <div class="card-number">02</div>
+                <h3>품질 경영</h3>
+                <p>ISO 9001 인증을 바탕으로 엄격한 품질관리 시스템을 운영하여 최상의 품질을 보장합니다.</p>
+            </div>
+            <div class="about-card">
+                <div class="card-number">03</div>
+                <h3>환경 경영</h3>
+                <p>친환경 생산 프로세스와 지속가능한 자원 관리로 환경보호에 앞장섭니다.</p>
+            </div>
+            <div class="about-card">
+                <div class="card-number">04</div>
+                <h3>신뢰의 파트너</h3>
+                <p>고객의 성공이 곧 우리의 성공입니다. 최고의 서비스로 고객과 함께 성장합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Section -->
+    <section class="business" id="business">
+        <div class="section-header">
+            <div class="section-label">BUSINESS</div>
+            <h2 class="section-title">사업 부문</h2>
+            <p class="section-description">
+                레미콘과 골재 사업을 통해 대한민국 건설산업의 기반을 다지고 있습니다.
+            </p>
+        </div>
+        <div class="business-container">
+            <div class="business-card">
+                <div class="business-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('data:image/svg+xml,%3Csvg width=\'200\' height=\'200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cdefs%3E%3Cpattern id=\'concrete-pattern\' x=\'0\' y=\'0\' width=\'40\' height=\'40\' patternUnits=\'userSpaceOnUse\'%3E%3Ccircle cx=\'4\' cy=\'4\' r=\'2\' fill=\'%23888\' opacity=\'0.3\'/%3E%3Ccircle cx=\'24\' cy=\'16\' r=\'3\' fill=\'%23666\' opacity=\'0.2\'/%3E%3Ccircle cx=\'36\' cy=\'30\' r=\'2\' fill=\'%23999\' opacity=\'0.25\'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=\'200\' height=\'200\' fill=\'url(%23concrete-pattern)\'/%3E%3C/svg%3E');"></div>
+                <div class="business-content">
+                    <div class="business-label">READY-MIX CONCRETE</div>
+                    <h3 class="business-title">레미콘</h3>
+                    <p class="business-description">
+                        국내 최고 수준의 기술력과 품질관리 시스템으로 주요 건설 현장에 
+                        최적화된 레미콘을 공급합니다. 전국 네트워크를 통한 신속한 배송으로 
+                        고객의 성공적인 프로젝트를 지원합니다.
+                    </p>
+                    <a href="business-remicon.html" class="business-link">자세히 보기 →</a>
+                </div>
+            </div>
+            <div class="business-card">
+                <div class="business-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('data:image/svg+xml,%3Csvg width=\'200\' height=\'200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cdefs%3E%3Cpattern id=\'aggregate-pattern\' x=\'0\' y=\'0\' width=\'60\' height=\'60\' patternUnits=\'userSpaceOnUse\'%3E%3Cpolygon points=\'10,16 24,10 36,16 30,30 16,30\' fill=\'%23777\' opacity=\'0.4\'/%3E%3Cpolygon points=\'40,40 50,36 56,46 48,54 38,50\' fill=\'%23888\' opacity=\'0.3\'/%3E%3Cpolygon points=\'16,44 24,40 32,48 24,56\' fill=\'%23666\' opacity=\'0.35\'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=\'200\' height=\'200\' fill=\'url(%23aggregate-pattern)\'/%3E%3C/svg%3E');"></div>
+                <div class="business-content">
+                    <div class="business-label">AGGREGATE & LANDSCAPING STONE</div>
+                    <h3 class="business-title">골재 · 조경석</h3>
+                    <p class="business-description">
+                        엄선된 원석으로 생산된 고품질 골재와 아름다운 조경석을 공급합니다. 
+                        건축용 골재부터 토목공사, 조경 프로젝트까지 다양한 용도로 활용 가능한 
+                        프리미엄 제품을 제공합니다.
+                    </p>
+                    <a href="business-aggregate.html" class="business-link">자세히 보기 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+        <div class="section-header">
+            <div class="section-label">ACHIEVEMENTS</div>
+            <h2 class="section-title">숫자로 보는 한라엔컴</h2>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">49</div>
+                <div class="stat-label">년 역사</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">17</div>
+                <div class="stat-label">생산 거점</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">협력 고객사</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4위</div>
+                <div class="stat-label">업계 순위</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subsidiaries Section -->
+    <section class="subsidiaries">
+        <div class="section-header">
+            <div class="section-label">SUBSIDIARIES</div>
+            <h2 class="section-title">계열사</h2>
+            <p class="section-description">
+                한라엔컴과 함께 성장하는 전문 계열사들입니다.
+            </p>
+        </div>
+        <div class="subsidiaries-grid">
+            <div class="subsidiary-card">
+                <div class="subsidiary-name">와이앤피산업</div>
+                <div class="subsidiary-name-en">Y&P INDUSTRY CO., LTD.</div>
+                <p class="subsidiary-desc">
+                    레미콘 및 골재 사업을 전문으로 하는 계열사로, 
+                    안정적인 품질과 신속한 공급으로 고객 만족을 실현합니다.
+                </p>
+            </div>
+            <div class="subsidiary-card">
+                <div class="subsidiary-name">만성산업</div>
+                <div class="subsidiary-name-en">MANSEONG INDUSTRY CO., LTD.</div>
+                <p class="subsidiary-desc">
+                    건설자재 생산 및 공급을 담당하며, 
+                    지역 건설산업 발전에 기여하고 있습니다.
+                </p>
+            </div>
+            <div class="subsidiary-card">
+                <div class="subsidiary-name">삼덕개발</div>
+                <div class="subsidiary-name-en">SAMDEOK DEVELOPMENT CO., LTD.</div>
+                <p class="subsidiary-desc">
+                    골재 채취 및 개발 사업을 전문으로 하며, 
+                    안정적인 원자재 공급망을 구축하고 있습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">HALLA ENCOM</div>
+                <p class="footer-description">
+                    한라엔컴은 1976년 설립 이래 대한민국 건설산업과 함께 성장해왔습니다. 
+                    최고의 품질과 서비스로 고객의 성공을 지원하겠습니다.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>회사정보</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">회사소개</a></li>
+                    <li><a href="about.html">경영이념</a></li>
+                    <li><a href="about.html">연혁</a></li>
+                    <li><a href="about.html">CI 소개</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>사업분야</h4>
+                <ul class="footer-links">
+                    <li><a href="business-remicon.html">레미콘</a></li>
+                    <li><a href="business-aggregate.html">골재</a></li>
+                    <li><a href="business-aggregate.html">조경석</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>고객지원</h4>
+                <ul class="footer-links">
+                    <li><a href="contact.html">문의하기</a></li>
+                    <li><a href="network.html">네트워크</a></li>
+                    <li><a href="about.html">채용정보</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Halla Encom Co., Ltd. All rights reserved.</p>
+            <p>경기도 화성시 우정읍 포승향남로 1170-5</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.about-card, .business-card, .stat-item, .subsidiary-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        // Counter animation for statistics
+        const animateCounter = (element, target) => {
+            const duration = 2000;
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+
+            updateCounter();
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/\D/g, ''));
+                        if (number && !text.includes('위')) {
+                            stat.textContent = '0';
+                            setTimeout(() => {
+                                animateCounter(stat, number);
+                                if (text.includes('+')) stat.textContent = number + '+';
+                            }, 200);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

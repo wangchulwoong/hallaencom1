@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전국 네트워크 - 한라엔컴</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0e27;
+            --primary-gray: #1a1f3a;
+            --accent-blue: #0066cc;
+            --accent-cyan: #00d4ff;
+            --concrete-light: #e8e8e8;
+            --concrete-medium: #a8a8a8;
+            --white: #ffffff;
+            --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, sans-serif;
+            background: var(--primary-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 5% 8rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-gray));
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .page-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: var(--concrete-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 5%;
+        }
+
+        /* Headquarter */
+        .headquarter-section {
+            margin-bottom: 8rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .hq-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(0, 102, 204, 0.05));
+            padding: 4rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .hq-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--accent-cyan);
+        }
+
+        .hq-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .hq-info-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+        }
+
+        .info-label-box {
+            min-width: 80px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .info-content {
+            color: var(--concrete-light);
+            line-height: 1.8;
+        }
+
+        /* Network Locations */
+        .locations-section {
+            margin-bottom: 8rem;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .location-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .location-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .location-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .location-category {
+            font-size: 0.85rem;
+            color: var(--concrete-medium);
+            letter-spacing: 0.1em;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .info-icon-text {
+            min-width: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--concrete-medium);
+        }
+
+        .info-text {
+            color: var(--concrete-light);
+            flex: 1;
+        }
+
+        /* Subsidiaries Grid */
+        .subsidiaries-section {
+            margin-bottom: 8rem;
+        }
+
+        .subsidiaries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .subsidiary-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .subsidiary-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .subsidiary-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .subsidiary-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .subsidiary-name-en {
+            font-size: 0.85rem;
+            color: var(--concrete-medium);
+            letter-spacing: 0.05em;
+        }
+
+        .subsidiary-locations {
+            margin-top: 2rem;
+        }
+
+        .sub-location-item {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-location-item:last-child {
+            border-bottom: none;
+        }
+
+        .sub-location-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .sub-location-address {
+            font-size: 0.95rem;
+            color: var(--concrete-medium);
+        }
+
+        /* Footer */
+        footer {
+            background: #050814;
+            padding: 5rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-description {
+            color: var(--concrete-medium);
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--concrete-medium);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--concrete-medium);
+            font-size: 0.9rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1024px) {
+            .hq-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .subsidiaries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hq-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">HALLA ENCOM</a>
+        <ul class="nav-links">
+            <li><a href="about.html">회사소개</a></li>
+            <li><a href="business-remicon.html">사업부문</a></li>
+            <li><a href="network.html" class="active">네트워크</a></li>
+            <li><a href="contact.html">문의하기</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="grid-overlay"></div>
+        <div class="page-header-content">
+            <h1 class="page-title">전국 네트워크</h1>
+            <p class="page-subtitle">
+                전국 주요 지역에 구축된 생산 및 물류 거점으로
+                신속하고 안정적인 공급 체계를 제공합니다.
+            </p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Headquarter -->
+        <section class="headquarter-section">
+            <div class="section-label">HEADQUARTERS</div>
+            <h2 class="section-title">본사</h2>
+            <div class="hq-card">
+                <h3 class="hq-title">한라엔컴㈜ 본사</h3>
+                <div class="hq-info-grid">
+                    <div class="hq-info-item">
+                        <div class="info-label-box">주소</div>
+                        <div class="info-content">경기도 화성시 우정읍 포승향남로 1170-5</div>
+                    </div>
+                    <div class="hq-info-item">
+                        <div class="info-label-box">대표전화</div>
+                        <div class="info-content">031-000-0000</div>
+                    </div>
+                    <div class="hq-info-item">
+                        <div class="info-label-box">팩스</div>
+                        <div class="info-content">031-000-0001</div>
+                    </div>
+                    <div class="hq-info-item">
+                        <div class="info-label-box">이메일</div>
+                        <div class="info-content"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="375e595158775f565b5b56525954585a1954585a">[email&#160;protected]</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Locations -->
+        <section class="locations-section">
+            <div class="section-label">LOCATIONS</div>
+            <h2 class="section-title">주요 사업장</h2>
+            
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-filter="all">전체 (17개)</button>
+                <button class="tab-btn" data-filter="수도권">수도권 (6개)</button>
+                <button class="tab-btn" data-filter="강원권">강원권 (1개)</button>
+                <button class="tab-btn" data-filter="충청권">충청권 (7개)</button>
+                <button class="tab-btn" data-filter="호남권">호남권 (1개)</button>
+                <button class="tab-btn" data-filter="영남권">영남권 (2개)</button>
+            </div>
+
+            <div class="locations-grid">
+                <!-- 수도권 -->
+                <div class="location-card" data-region="수도권">
+                    <div class="location-header">
+                        <div class="location-name">화성사업소</div>
+                        <div class="location-category">수도권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">경기도 화성시 우정읍 포승향남로 1170-5</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘 전 제품</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="수도권">
+                    <div class="location-header">
+                        <div class="location-name">파주사업소</div>
+                        <div class="location-category">수도권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">경기도 파주시 탄현면 월롱산로 301</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="수도권">
+                    <div class="location-header">
+                        <div class="location-name">양주사업소</div>
+                        <div class="location-category">수도권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">경기도 양주시 남면 감악산로 100</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="수도권">
+                    <div class="location-header">
+                        <div class="location-name">여주사업소</div>
+                        <div class="location-category">수도권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">경기도 여주시 대신면 여양1로 302</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="수도권">
+                    <div class="location-header">
+                        <div class="location-name">이천사업소</div>
+                        <div class="location-category">수도권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">경기도 이천시 모가면 공원로218번길 135-24</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="수도권">
+                    <div class="location-header">
+                        <div class="location-name">용인사업소</div>
+                        <div class="location-category">수도권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">경기도 용인시 처인구 이동읍 묘봉로 82-4</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 강원권 -->
+                <div class="location-card" data-region="강원권">
+                    <div class="location-header">
+                        <div class="location-name">원주사업소</div>
+                        <div class="location-category">강원권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">강원도 원주시 행구덕현길 39-15</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 충청권 -->
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">음성사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청북도 음성군 대소면 대동로 742</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">충주사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청북도 충주시 주덕읍 충청대로 2308</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">청주사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청북도 청주시 서원군 남이면 부강외천로 372</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">천안사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청남도 아산시 배방읍 갈매리 111-1</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">당진사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청남도 당진시 면천면 면천로 741-1</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">송악사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청남도 당진시 송악읍 고대공단2길 385</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="충청권">
+                    <div class="location-header">
+                        <div class="location-name">해미사업소</div>
+                        <div class="location-category">충청권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">충청남도 서산시 해미면 한티1길 52</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 호남권 -->
+                <div class="location-card" data-region="호남권">
+                    <div class="location-header">
+                        <div class="location-name">담양사업소</div>
+                        <div class="location-category">호남권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">전라남도 담양군 봉산면 제월길 216-38</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 영남권 -->
+                <div class="location-card" data-region="영남권">
+                    <div class="location-header">
+                        <div class="location-name">온산사업소</div>
+                        <div class="location-category">영남권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">울산광역시 울주군 온산읍 석당길 29-14</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-card" data-region="영남권">
+                    <div class="location-header">
+                        <div class="location-name">울산사업소</div>
+                        <div class="location-category">영남권 · 레미콘</div>
+                    </div>
+                    <div class="location-info">
+                        <div class="info-row">
+                            <div class="info-icon-text">주소</div>
+                            <div class="info-text">울산광역시 남구 부두로 37 (매암동)</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon-text">주요제품</div>
+                            <div class="info-text">레미콘</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subsidiaries -->
+        <section class="subsidiaries-section">
+            <div class="section-label">SUBSIDIARIES</div>
+            <h2 class="section-title">계열사 사업장</h2>
+            
+            <div class="subsidiaries-grid">
+                <div class="subsidiary-card">
+                    <div class="subsidiary-header">
+                        <div class="subsidiary-name">와이앤피산업㈜</div>
+                        <div class="subsidiary-name-en">Y&P INDUSTRY CO., LTD.</div>
+                    </div>
+                    <div class="subsidiary-locations">
+                        <div class="sub-location-item">
+                            <div class="sub-location-title">본사 / 공장</div>
+                            <div class="sub-location-address">경상북도 영덕군 축산면 고경길 120</div>
+                        </div>
+                        <div class="sub-location-item">
+                            <div class="sub-location-title">사업분야</div>
+                            <div class="sub-location-address">레미콘 제조 및 판매</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsidiary-card">
+                    <div class="subsidiary-header">
+                        <div class="subsidiary-name">만성산업㈜</div>
+                        <div class="subsidiary-name-en">MANSEONG INDUSTRY CO., LTD.</div>
+                    </div>
+                    <div class="subsidiary-locations">
+                        <div class="sub-location-item">
+                            <div class="sub-location-title">본사 / 공장</div>
+                            <div class="sub-location-address">전라북도 순창군 동계면 수정길 87-162</div>
+                        </div>
+                        <div class="sub-location-item">
+                            <div class="sub-location-title">사업분야</div>
+                            <div class="sub-location-address">건설자재 생산 및 공급</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsidiary-card">
+                    <div class="subsidiary-header">
+                        <div class="subsidiary-name">삼덕개발㈜</div>
+                        <div class="subsidiary-name-en">SAMDEOK DEVELOPMENT CO., LTD.</div>
+                    </div>
+                    <div class="subsidiary-locations">
+                        <div class="sub-location-item">
+                            <div class="sub-location-title">사업분야</div>
+                            <div class="sub-location-address">골재 채취 및 개발</div>
+                        </div>
+                        <div class="sub-location-item">
+                            <div class="sub-location-title">특징</div>
+                            <div class="sub-location-address">안정적인 원자재 공급망 구축</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">HALLA ENCOM</div>
+                <p class="footer-description">
+                    전국 네트워크로 언제 어디서나 최고의 품질을 공급합니다.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>회사정보</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">회사소개</a></li>
+                    <li><a href="about.html">연혁</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>사업분야</h4>
+                <ul class="footer-links">
+                    <li><a href="business-remicon.html">레미콘</a></li>
+                    <li><a href="business-aggregate.html">골재·조경석</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>고객지원</h4>
+                <ul class="footer-links">
+                    <li><a href="contact.html">문의하기</a></li>
+                    <li><a href="network.html">네트워크</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Halla Encom Co., Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hq-card, .location-card, .subsidiary-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        // Tab functionality with filtering
+        const tabs = document.querySelectorAll('.tab-btn');
+        const cards = document.querySelectorAll('.location-card');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const filter = tab.getAttribute('data-filter');
+                
+                cards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        const region = card.getAttribute('data-region');
+                        if (region === filter) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(30px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
